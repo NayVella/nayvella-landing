@@ -12,7 +12,16 @@ import {
   safeJsonLd
 } from "../../scripts/guide-core.mjs";
 
-const SOCIAL_CARD = `${CANONICAL_ORIGIN}/assets/social/nayvella-social-card.png`;
+const SOCIAL_CARDS = {
+  ar: {
+    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-ar-3aed2815.jpg`,
+    alt: "نيفلا. جمالك يبدأ بفهم أعمق. وتجربة تجمع خياراتك. قيد التطوير."
+  },
+  en: {
+    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-en-bd4a626b.jpg`,
+    alt: "NayVella. Beauty, understood. Choices, connected. In development."
+  }
+};
 
 const copy = {
   ar: {
@@ -297,10 +306,12 @@ function alternateLinks(alternates, xDefaultRoute) {
   return `${links}<link href="${canonicalFor(xDefaultRoute)}" hreflang="x-default" rel="alternate">`;
 }
 
-function head({ locale, title, description, route, alternates, xDefaultRoute, robots, jsonLd, pageType = "website", image = SOCIAL_CARD }) {
+function head({ locale, title, description, route, alternates, xDefaultRoute, robots, jsonLd, pageType = "website", image = SOCIAL_CARDS[locale].url }) {
   const t = copy[locale];
   const canonical = canonicalFor(route);
   const hasImage = Boolean(image);
+  const isBrandCard = image === SOCIAL_CARDS[locale].url;
+  const shareTitle = locale === "ar" ? `\u200f${title}\u200f` : title;
   const alternateLocale = locale === "ar" ? "en_US" : "ar_SA";
   const ogLocale = locale === "ar" ? "ar_SA" : "en_US";
   return `<head>
@@ -312,16 +323,21 @@ function head({ locale, title, description, route, alternates, xDefaultRoute, ro
 <link href="/favicon.png" rel="icon" sizes="64x64" type="image/png">
 <link href="/assets/icons/apple-touch-icon.png" rel="apple-touch-icon">
 <meta content="${pageType}" property="og:type">
-<meta content="${escapeHtml(title)}" property="og:title">
+<meta content="${escapeHtml(shareTitle)}" property="og:title">
 <meta content="${escapeHtml(description)}" property="og:description">
 <meta content="${canonical}" property="og:url">
 ${hasImage ? `<meta content="${escapeHtml(image)}" property="og:image">` : ""}
+${isBrandCard ? `<meta content="${escapeHtml(SOCIAL_CARDS[locale].alt)}" property="og:image:alt">
+<meta content="image/jpeg" property="og:image:type">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">` : ""}
 <meta content="${ogLocale}" property="og:locale">
 <meta content="${alternateLocale}" property="og:locale:alternate">
 <meta content="${hasImage ? "summary_large_image" : "summary"}" name="twitter:card">
-<meta content="${escapeHtml(title)}" name="twitter:title">
+<meta content="${escapeHtml(shareTitle)}" name="twitter:title">
 <meta content="${escapeHtml(description)}" name="twitter:description">
 ${hasImage ? `<meta content="${escapeHtml(image)}" name="twitter:image">` : ""}
+${isBrandCard ? `<meta content="${escapeHtml(SOCIAL_CARDS[locale].alt)}" name="twitter:image:alt">` : ""}
 <meta content="${robots}" name="robots">
 <link href="/site.webmanifest" rel="manifest">
 ${alternateLinks(alternates, xDefaultRoute)}
