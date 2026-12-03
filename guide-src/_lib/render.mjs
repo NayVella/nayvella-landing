@@ -14,12 +14,12 @@ import {
 
 const SOCIAL_CARDS = {
   ar: {
-    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-ar-3aed2815.jpg`,
-    alt: "نيفلا. جمالك يبدأ بفهم أعمق. وتجربة تجمع خياراتك. قيد التطوير."
+    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-ar-810c2bb0.jpg`,
+    alt: "نيفلا. جمال مختار. خيارات أذكى. جمالك يبدأ بفهم أعمق. وتجربة تجمع خياراتك. قيد التطوير."
   },
   en: {
-    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-en-bd4a626b.jpg`,
-    alt: "NayVella. Beauty, understood. Choices, connected. In development."
+    url: `${CANONICAL_ORIGIN}/assets/social/nayvella-share-en-2b5ae047.jpg`,
+    alt: "NayVella. Curated Beauty. Smarter Choices. Beauty, understood. Choices, connected. In development."
   }
 };
 
